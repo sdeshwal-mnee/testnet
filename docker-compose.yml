@@ -1,0 +1,50 @@
+# umbrella-ctf/docker-compose.yml
+version: '3.8'
+
+services:
+  backend:
+    build: ./backend
+    ports:
+      - "5000:5000"
+    # REMOVE THIS LINE:
+    # volumes:
+    #   - ./backend:/app
+    environment:
+      - DB_HOST=db
+      - DB_USER=postgres
+      - DB_PASSWORD=yourpassword
+      - DB_NAME=umbrella_db
+      - INTERNAL_API_HOST=internal-api
+  
+  frontend:
+    build: ./frontend
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./frontend:/app
+    depends_on:
+      - backend
+
+  db:
+    image: postgres:13-alpine
+    restart: always
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=yourpassword
+      - POSTGRES_DB=umbrella_db
+    volumes:
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql
+      - db-data:/var/lib/postgresql/data
+
+  internal-api:
+    build: ./internal-api
+    ports:
+      - "5001:5001"
+    # REMOVE THIS LINE:
+    # volumes:
+    #   - ./internal-api:/app
+    expose:
+      - "5001"
+
+volumes:
+  db-data:

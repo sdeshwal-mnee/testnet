@@ -1,0 +1,12 @@
+{
+  "name": "internal-api",
+  "version": "1.0.0",
+  "description": "Internal API for the CTF challenge.",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2"
+  }
+}
